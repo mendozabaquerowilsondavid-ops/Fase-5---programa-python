@@ -1,0 +1,44 @@
+#nombre: Wilson david mendoza Baquero
+#grupo: 213022_1050
+#programa: ingenerias de telecomunicaciones
+#centro: Facatativa cundinamarca
+
+
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    """
+    Determina la cantidad exacta a pedir según el stock actual y mínimo.
+    """
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+def generar_reporte_reabastecimiento(inventario):
+    """
+    Recorre la matriz de inventario y muestra el reporte de salida.
+    """
+    print("--- REPORTE DE REABASTECIMIENTO ---")
+    for articulo in inventario:
+        # Formato: [ Código, Nombre, Stock actual, Stock mínimo]
+        codigo = articulo[0]
+        nombre = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+        
+        cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"Artículo: {nombre:<15} | Cantidad a solicitar: {cantidad_pedir}")
+
+
+# Matriz de inventario con 5 artículos
+# [Código del artículo, Nombre del artículo, Stock actual, Stock mínimo requerido]
+matriz_inventario = [
+    ["A001", "Teclado USB", 8, 15],
+    ["A002", "Mouse Óptico", 25, 20],
+    ["A003", "Monitor 24\"", 4, 10],
+    ["A004", "Cable HDMI", 12, 12],
+    ["A005", "Memoria USB 64GB", 3, 25]
+]
+
+# Ejecución del programa
+generar_reporte_reabastecimiento(matriz_inventario)
